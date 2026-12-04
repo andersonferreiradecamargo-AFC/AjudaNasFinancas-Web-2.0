@@ -97,6 +97,7 @@
                 botao.setAttribute("aria-expanded", "false");
                 const setaAtual = botao.querySelector(".modulo-seta");
                 if (setaAtual) setaAtual.textContent = "▼";
+                document.dispatchEvent(new CustomEvent("af:modulo-ativo", {detail: {id: null}}));
                 enquadrarModulo(botao);
                 return;
             }
@@ -118,6 +119,7 @@
             botao.setAttribute("aria-expanded", "true");
             const seta = botao.querySelector(".modulo-seta");
             if (seta) seta.textContent = "▲";
+            document.dispatchEvent(new CustomEvent("af:modulo-ativo", {detail: {id: modulo.id}}));
             enquadrarModulo(botao);
         });
     });

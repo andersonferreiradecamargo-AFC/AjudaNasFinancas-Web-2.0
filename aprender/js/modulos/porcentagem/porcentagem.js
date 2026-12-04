@@ -993,6 +993,7 @@ function atualizarTrilhaProgresso() {
         document.getElementById("progressoCompactoMensagem");
 
 
+    if (document.getElementById("porcentagem").classList.contains("modulo-aberto")) {
     if (progressoCompactoTexto) {
 
         progressoCompactoTexto.textContent =
@@ -1023,7 +1024,7 @@ function atualizarTrilhaProgresso() {
             progressoCompactoRotulo.textContent =
                 moduloConcluido
                     ? "🏆 Módulo 1 concluído!"
-                    : "Progresso";
+                    : "Progresso — Porcentagem";
         }
 
 
@@ -1031,9 +1032,12 @@ function atualizarTrilhaProgresso() {
 
             progressoCompactoMensagem.hidden =
                 !moduloConcluido;
+            if (moduloConcluido) progressoCompactoMensagem.textContent = "Você aprendeu, calculou, interpretou e tomou decisões usando porcentagem.";
         }
     }
 
+
+    }
 
     // ==============================================
     // ATUALIZA A TRILHA PRINCIPAL
@@ -1556,3 +1560,6 @@ if (
         }
     );
 }
+document.addEventListener("af:modulo-ativo", function(e) {
+    if (e.detail?.id === "porcentagem") atualizarTrilhaProgresso();
+});

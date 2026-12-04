@@ -121,3 +121,9 @@ body{background:#f8f4ed;color:#112e50}.top{background:linear-gradient(125deg,#07
 /* Laboratório: decisão compacta integrada visualmente ao orçamento */
 .contas-compactas{margin-top:18px;padding:14px;border:1px solid #c7dded;border-radius:14px;background:#f6fbff}
 .contas-compactas h3{margin:0 0 6px}.contas-compactas .options{display:grid;gap:8px;margin:10px 0}.contas-compactas .option{padding:10px 12px}.contas-compactas details{margin:8px 0 14px}.contas-compactas .btn{margin-top:8px}
+
+/* Navegacao da tela final: retorno ao ambiente de aprendizagem. */
+.fim-acoes .voltar-menu-final{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:1.5;border:1px solid #c5d9eb;box-shadow:0 3px 0 #c5d9eb;}
+.fim-acoes .voltar-menu-final:hover{background:#d5e6f4;color:#124c80;}
+.fim-acoes .voltar-menu-final:focus-visible{outline:3px solid #0752a2;outline-offset:3px;}
+@media(max-width:480px){.fim-acoes>*{flex:1 1 100%;text-align:center;}}

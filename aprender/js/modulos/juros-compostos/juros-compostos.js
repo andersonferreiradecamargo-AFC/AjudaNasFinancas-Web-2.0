@@ -121,13 +121,10 @@
   const concluidasJC=new Set();
   function atualizarProgressoJC(){
     const progresso=concluidasJC.size*25;
-    const texto=$('progressoTexto'), preenchimento=$('trilhaPreenchimento'), acessivel=document.querySelector('.trilha-acessivel');
-    const compacto=$('progressoCompacto'), compactoTexto=$('progressoCompactoTexto'), compactoPre=$('progressoCompactoPreenchimento'), rotulo=$('progressoCompactoRotulo'), msg=$('progressoCompactoMensagem'), fim=$('mensagemConclusao');
-    if(texto) texto.textContent=`${progresso}%`; if(compactoTexto) compactoTexto.textContent=`${progresso}%`; if(compactoPre) compactoPre.style.width=`${progresso}%`;
-    const larguras={0:0,25:0,50:33.333,75:66.666,100:100}; if(preenchimento) preenchimento.style.width=`${larguras[progresso]}%`; if(acessivel) acessivel.setAttribute('aria-valuenow',String(progresso));
-    document.querySelectorAll('.trilha-passo').forEach(p=>p.classList.toggle('concluido',concluidasJC.has(p.dataset.etapa)));
+    if(!document.getElementById('juros-compostos').classList.contains('modulo-aberto'))return;
+    const compacto=$('progressoCompacto'), compactoTexto=$('progressoCompactoTexto'), compactoPre=$('progressoCompactoPreenchimento'), rotulo=$('progressoCompactoRotulo'), msg=$('progressoCompactoMensagem');
+    if(compactoTexto) compactoTexto.textContent=`${progresso}%`; if(compactoPre) compactoPre.style.width=`${progresso}%`;
     const terminou=progresso===100;
-    if(fim){fim.hidden=!terminou;if(terminou)fim.innerHTML='🏆 <strong>Juros Compostos concluído!</strong> Você aprendeu, calculou, interpretou e tomou decisões usando juros compostos.';}
     if(compacto) compacto.classList.toggle('concluido',terminou); if(rotulo) rotulo.textContent=terminou?'🏆 Juros Compostos concluído!':'Progresso — Juros Compostos'; if(msg){msg.hidden=!terminou;if(terminou)msg.textContent='Você concluiu as quatro etapas de Juros Compostos.';}
   }
   function concluirJC(etapa){if(!concluidasJC.has(etapa)){concluidasJC.add(etapa);atualizarProgressoJC();}}
@@ -137,4 +134,5 @@
   ['jcVerificarInterpreteBase','jcVerificarInterpreteTempo'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',conferirInterpreteJC);});
   function conferirDecidaJC(){const a=document.querySelector('input[name="jcDecisao1"]:checked'),b=document.querySelector('input[name="jcDecisao2"]:checked'),c=document.querySelector('input[name="jcDecisao3"]:checked');if(a&&a.value==='b'&&b&&b.value==='vista'&&c&&c.value==='compostos')concluirJC('decida');}
   ['jcVerificarDecisao1','jcVerificarDecisao2','jcVerificarDecisao3'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',conferirDecidaJC);});
+  document.addEventListener('af:modulo-ativo',e=>{if(e.detail?.id==='juros-compostos')atualizarProgressoJC();});
 })();

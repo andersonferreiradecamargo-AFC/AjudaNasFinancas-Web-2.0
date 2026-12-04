@@ -145,23 +145,18 @@ const progressoCompacto =
 
 if (trilhaPrincipal && progressoCompacto) {
 
-    const observadorTrilha =
-        new IntersectionObserver(function (entradas) {
-
-            const trilhaVisivel =
-                entradas[0].isIntersecting;
-
-            progressoCompacto.hidden =
-                trilhaVisivel;
-
-            progressoCompacto.setAttribute(
-                "aria-hidden",
-                trilhaVisivel ? "true" : "false"
-            );
-
-        }, {
-            threshold: 0
-        });
-
+    let trilhaVisivel = false;
+    function atualizarVisibilidadeCompacta() {
+        const ativo = document.querySelector('section.modulo.modulo-aberto');
+        const ocultar = !ativo || (ativo.id === 'porcentagem' && trilhaVisivel);
+        progressoCompacto.hidden = ocultar;
+        progressoCompacto.setAttribute('aria-hidden', String(ocultar));
+    }
+    const observadorTrilha = new IntersectionObserver(function (entradas) {
+        trilhaVisivel = entradas[0].isIntersecting;
+        atualizarVisibilidadeCompacta();
+    }, { threshold: 0 });
     observadorTrilha.observe(trilhaPrincipal);
+    document.addEventListener('af:modulo-ativo', atualizarVisibilidadeCompacta);
+    atualizarVisibilidadeCompacta();
 }

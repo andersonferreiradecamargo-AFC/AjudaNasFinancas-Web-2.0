@@ -361,7 +361,7 @@ function pontuarObjetivoCandidatoV120(historico=[],escolhas=[],movimentosReserva
  const gestao=15*(saldoFinal>0||l.some(x=>x.aporteReserva>0)||usos.length>0?1:0);
  const planejar=10*l.filter(x=>x.aporteMeta>=0&&x.margem>=-.005).length/6;
  const fim=l[5].h;const alcancado=fim.metaValor>0&&fim.meta>=fim.metaValor;
- const realizado=15*(alcancado&&l[5].essenciais&&l[5].margem>=-.005?1:0);
+ const realizado=15*(fim.metaValor>0&&l[5].essenciais&&l[5].margem>=-.005?Math.max(0,Math.min(1,fim.meta/fim.metaValor)):0);
  const componentes={gestao_reserva:arred(gestao),planejamento_meta:arred(planejar),realizacao_meta:arred(realizado)};
  return {estado:'candidato_em_validacao',pontos:arred(Object.values(componentes).reduce((a,b)=>a+b,0)),componentes,
   aviso:'Formação e uso da reserva são sinais provisórios; não penalizar quem utiliza reserva legitimamente. Meta alcançada com dívidas requer auditoria posterior.'};

@@ -14,36 +14,17 @@
     function atualizarProgressoJS() {
         const progresso = concluidasJS.size * 25;
 
-        const texto = document.getElementById("progressoTexto");
-        const preenchimento = document.getElementById("trilhaPreenchimento");
-        const acessivel = document.querySelector(".trilha-acessivel");
-        const mensagem = document.getElementById("mensagemConclusao");
+        if (!modulo.classList.contains("modulo-aberto")) return;
         const compacto = document.getElementById("progressoCompacto");
         const compactoTexto = document.getElementById("progressoCompactoTexto");
         const compactoPreenchimento = document.getElementById("progressoCompactoPreenchimento");
         const compactoRotulo = document.getElementById("progressoCompactoRotulo");
         const compactoMensagem = document.getElementById("progressoCompactoMensagem");
 
-        if (texto) texto.textContent = `${progresso}%`;
         if (compactoTexto) compactoTexto.textContent = `${progresso}%`;
         if (compactoPreenchimento) compactoPreenchimento.style.width = `${progresso}%`;
 
-        const larguras = { 0: 0, 25: 0, 50: 33.333, 75: 66.666, 100: 100 };
-        if (preenchimento) preenchimento.style.width = `${larguras[progresso]}%`;
-        if (acessivel) acessivel.setAttribute("aria-valuenow", String(progresso));
-
-        document.querySelectorAll(".trilha-passo").forEach(function (passo) {
-            passo.classList.toggle("concluido", concluidasJS.has(passo.dataset.etapa));
-        });
-
         const terminou = progresso === 100;
-
-        if (mensagem) {
-            mensagem.hidden = !terminou;
-            if (terminou) {
-                mensagem.innerHTML = "🏆 <strong>Juros Simples concluído!</strong> Você aprendeu, calculou, interpretou e tomou decisões usando juros simples.";
-            }
-        }
 
         if (compacto) compacto.classList.toggle("concluido", terminou);
         if (compactoRotulo) compactoRotulo.textContent = terminou ? "🏆 Juros Simples concluído!" : "Progresso — Juros Simples";
@@ -99,4 +80,5 @@
     ["jsVerificarDecisao","jsVerificarDecisaoPrazo","jsVerificarDecisaoVista"].forEach(function(id){
         const b=document.getElementById(id); if(b) b.addEventListener("click", conferirDecida);
     });
+    document.addEventListener("af:modulo-ativo", function(e) { if(e.detail?.id === modulo.id) atualizarProgressoJS(); });
 })();
