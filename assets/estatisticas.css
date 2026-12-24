@@ -1,0 +1,60 @@
+/* Controles independentes do conteúdo dos módulos e do jogo. */
+.af-priv, .af-rodape {
+  box-sizing: border-box;
+  width: 100%;
+  color: #1d3557;
+  font: 15px/1.45 Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+.af-priv[hidden], .af-rodape [hidden] { display: none !important; }
+.af-priv {
+  background: #fffaf1;
+  border-block: 1px solid #e6d7bd;
+  position: relative;
+  z-index: 2;
+}
+.af-priv .af-interior {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+}
+.af-priv .af-texto { flex: 1; }
+.af-priv strong { font-size: 16px; }
+.af-priv details { margin: 5px 0 0; border: none; background: transparent; padding: 0; }
+.af-priv summary, .af-rodape summary { cursor: pointer; color: #225b86; font: bold 14px/1.6 Arial, sans-serif; }
+.af-priv .af-acoes { display: flex; gap: 8px; }
+.af-priv button, .af-rodape button {
+  display: inline-block;
+  box-sizing: border-box;
+  font: bold 14px/1.25 Arial, sans-serif;
+  padding: 10px 14px;
+  margin: 0;
+  width: auto;
+  min-height: 44px;
+  color: #1d3557;
+  background: #fff;
+  border: 1px solid #7387a0;
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+}
+.af-priv button { flex: 1; min-width: 108px; }
+.af-priv button:hover, .af-rodape button:hover { color: #fff; background: #1d3557; }
+.af-priv :focus-visible, .af-rodape :focus-visible { outline: 3px solid #02749a; outline-offset: 3px; }
+.af-rodape { padding: 8px 12px 22px; text-align: center; }
+.af-rodape details { max-width: 820px; margin: 12px auto; text-align: left; background: #fff; padding: 14px; border-radius: 10px; }
+.af-rodape ol { padding-left: 24px; margin: 10px 0 0; overflow-wrap: anywhere; }
+.af-rodape li { padding: 4px; font-variant-numeric: tabular-nums; }
+@media(max-width: 780px) {
+  .af-priv .af-interior { align-items: stretch; flex-direction: column; gap: 10px; padding: 12px 16px; }
+  .af-priv .af-acoes { flex-wrap: wrap; }
+  .af-priv { font-size: 14px; }
+}
+.af-rodape details strong { display: block; margin: 18px 0 8px; }
+.af-rodape dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; margin: 0; }
+.af-rodape dt, .af-rodape dd { padding: 6px 0; margin: 0; border-bottom: 1px solid #dbe3ec; }
+.af-rodape dd { color: #155580; font-weight: bold; font-variant-numeric: tabular-nums; }
+.af-rodape time { display: block; font-size: 13px; color: #52657b; }
