@@ -303,6 +303,7 @@
   // A escolha é opcional. Sem autorização, a biblioteca externa nem é carregada.
   const aviso = document.createElement('aside');
   aviso.className = 'af-priv';
+  aviso.id = 'af-privacidade';
   aviso.setAttribute('aria-label', 'Privacidade e estatísticas');
   aviso.innerHTML = `
     <div class="af-interior">
@@ -322,7 +323,7 @@
   const rodape = document.createElement('div');
   rodape.className = 'af-rodape';
   rodape.innerHTML = `
-    <button type="button" aria-expanded="false">Privacidade e estatísticas</button>
+    <a class="af-privacidade" href="#af-privacidade" aria-controls="af-privacidade" aria-expanded="false">Privacidade</a>
     <details hidden>
       <summary>Ver a prévia desta página</summary>
       <strong>Tempo em foco por área</strong>
@@ -330,7 +331,7 @@
       <strong>Horários e ações mais recentes</strong>
       <ol></ol>
     </details>`;
-  const ajustar = rodape.querySelector('button');
+  const ajustar = rodape.querySelector('.af-privacidade');
   const painel = rodape.querySelector('details');
   const lista = painel.querySelector('ol');
   const resumo = painel.querySelector('dl');
@@ -343,35 +344,56 @@
   });
   const aceitar = aviso.querySelector('[data-escolha="sim"]');
   const negar = aviso.querySelector('[data-escolha="nao"]');
-  aviso.querySelector('strong').textContent = previa ?
-    'Prévia local das estatísticas' : 'Podemos medir o uso do site?';
+  const tituloAviso = aviso.querySelector('strong');
+  if (previa) tituloAviso.textContent = 'Prévia local das estatísticas';
   aviso.querySelector('.af-explicacao').textContent = previa ?
     'Simule as visitas nesta página. Os registros aparecem no rodapé e ficam só neste navegador, sem envio ao Google.' :
-    'Com a sua permissão, o Google Analytics usa cookies para medir horários, áreas visitadas e tempo em foco. Todas as atividades funcionam mesmo se você recusar.';
+    'Para melhorar as atividades, usamos o Google Analytics com cookies, se você permitir. Ele registra o horário da visita, as áreas que você abre e o tempo em que cada uma fica em foco. Você pode recusar e usar tudo. Se você é criança, deixe a decisão para seu responsável.';
   aviso.querySelector('.af-detalhes').textContent = previa ?
     'A simulação termina ao trocar de página. Selecione Simular em cada página que quiser testar.' :
-    'A medição inclui tipo de dispositivo, localização aproximada, cálculos realizados e progresso no jogo. ' +
-    'Não enviamos nomes, valores digitados, respostas nem notas. A escolha vale por até 90 dias neste navegador. ' +
-    'Para mudar, use Privacidade e estatísticas no fim da página. Se você é estudante, consulte um responsável antes de permitir.';
+    'O Google Analytics pode identificar o tipo de aparelho, a localização aproximada e de onde veio a visita. ' +
+    'O site registra que você fez um cálculo, quais etapas abriu e até que mês chegou no jogo. ' +
+    'Esses registros não incluem nomes, valores digitados, respostas ou notas. ' +
+    'Sua escolha vale por até 90 dias neste navegador. Para mudar, abra Privacidade no fim da página. ' +
+    'Recusar interrompe a medição e não apaga dados já enviados.';
+  if (!previa) {
+    const informacoes = document.createElement('a');
+    informacoes.href = 'https://policies.google.com/technologies/partner-sites?hl=pt-BR';
+    informacoes.rel = 'noreferrer';
+    informacoes.textContent = 'Como o Google usa os dados de sites e apps';
+    aviso.querySelector('.af-detalhes').append(' ', informacoes);
+  }
   if (previa) { aceitar.textContent = 'Simular'; negar.textContent = 'Pular'; }
   document.body.prepend(aviso);
   document.body.append(rodape);
+  // Na calculadora o link permanece no próprio rodapé das estatísticas.
+  const rodapePagina = document.querySelector('body > footer');
+  if (rodapePagina) rodapePagina.append(ajustar);
 
   function exibir(mostrar) {
     aviso.hidden = !mostrar;
     ajustar.setAttribute('aria-expanded', String(mostrar));
     painel.hidden = !previa || !ativo;
-    ajustar.textContent = 'Privacidade e estatísticas' + (ativo ? ' · ' + (previa ? 'Simulação' : 'Ativadas') : '');
   }
-  ajustar.addEventListener('click', () => {
+  ajustar.addEventListener('click', evento => {
+    evento.preventDefault();
+    if (rodape.contains(aviso) && !aviso.hidden) {
+      exibir(false);
+      return;
+    }
     aviso.querySelector('details').open = false;
-    ajustar.after(aviso);
+    painel.before(aviso);
     exibir(true);
     negar.focus();
   });
   function aplicar(escolha) {
     if (escolha === 'sim') ativar();
     else desativar();
+    if (!previa) {
+      tituloAviso.textContent = escolha
+        ? (ativo ? 'Estatísticas permitidas neste navegador.' : 'Estatísticas recusadas neste navegador.')
+        : 'Podemos medir o uso do site?';
+    }
     exibir(!escolha);
   }
   for (const botao of [aceitar, negar]) {

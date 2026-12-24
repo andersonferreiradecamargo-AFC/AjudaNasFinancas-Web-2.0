@@ -63,7 +63,7 @@ Depois da ativação, acrescente uma das terminações abaixo ao endereço da p�
 
 ## Privacidade e limites
 
-A biblioteca externa só é carregada após **Permitir**. A escolha fica neste navegador por até 90 dias, ou só na página se o armazenamento estiver indisponível. É possível revogar em **Privacidade e estatísticas** no rodapé. Recusar mantém todas as atividades disponíveis. A revogação interrompe a medição futura e não apaga os registros já recebidos pelo Google.
+A biblioteca externa só é carregada após **Permitir**. A escolha fica neste navegador por até 90 dias, ou só na página se o armazenamento estiver indisponível. Para rever ou revogar sua escolha, use o link **Privacidade** no rodapé. Recusar mantém todas as atividades disponíveis. A revogação interrompe a medição futura e não apaga os registros já recebidos pelo Google.
 
 O código da versão 2.1 não envia nomes, campos preenchidos, respostas, objetivos, pontuação ou identificadores de partidas nos eventos. Os sinais de publicidade estão desativados na tag. O Analytics pode empregar cookies e informações técnicas, como dispositivo e localização aproximada. Quem recusa, usa bloqueadores ou está sem conexão pode ficar fora dos dados.
 

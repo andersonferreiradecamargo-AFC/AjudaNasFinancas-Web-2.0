@@ -62,13 +62,18 @@ def privacidade(browser):
     for pagina in ['', 'aprender/', 'calcular/', 'decida/']:
         p.goto(BASE + pagina)
         assert p.is_visible('.af-priv') and not eventos(p) and not tags
+        assert 'responsável' in p.locator('.af-explicacao').inner_text()
+        p.click('.af-priv summary')
+        assert p.locator('.af-detalhes a').get_attribute('href') == 'https://policies.google.com/technologies/partner-sites?hl=pt-BR'
+        assert not eventos(p) and not tags
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
     p.click(NAO)
     p.click('#iniciar')
     assert p.get_attribute('#app','data-fase') == 'orcamento' and not eventos(p)
     p.goto(BASE + '?utm_source=sala&utm_medium=segredo&email=segredo#segredo')
     assert not p.is_visible('.af-priv') and not tags
-    p.click('.af-rodape button')
+    p.click('a.af-privacidade')
+    assert 'recusadas' in p.locator('.af-priv strong').inner_text() and not tags
     p.click(SIM)
     p.wait_for_function("document.querySelector('script[src*=googletagmanager]') !== null")
     cfg = p.evaluate("window.dataLayer.find(e=>e[0]==='config')[2]")
@@ -80,7 +85,7 @@ def privacidade(browser):
     p2.goto(BASE + 'calcular/index.html?utm_source=segredo')
     assert len(tags) == 2 and 'segredo' not in p2.evaluate("JSON.stringify(dataLayer)")
     p2.evaluate("document.cookie='af21_ga=exemplo; Path=/AjudaNasFinancas-Web-2.0/; Secure'; document.cookie='outro=preservar; Path=/; Secure'")
-    p.click('.af-rodape button')
+    p.click('a.af-privacidade')
     p.click(NAO)
     p2.wait_for_function("window['ga-disable-G-DCNN9HXMEW'] === true")
     assert 'af21_ga=' not in p2.evaluate('document.cookie') and 'outro=preservar' in p2.evaluate('document.cookie')
@@ -95,6 +100,30 @@ def privacidade(browser):
     assert not erros, erros
     c.close()
     print('OK | permissão, recusa, privacidade na URL, revogação entre abas e cookies')
+
+
+def link_privacidade(browser, largura):
+    c, p, tags, erros = ambiente(browser, largura)
+    p.goto(BASE)
+    p.click(SIM)
+    for pagina in ['', 'aprender/', 'calcular/', 'decida/']:
+        p.goto(BASE + pagina)
+        link = p.get_by_role('link', name='Privacidade', exact=True)
+        expect(link).to_be_visible()
+        assert not p.is_visible('.af-priv') and not p.is_visible('.af-rodape button')
+        assert 'Ativadas' not in p.locator('body').inner_text()
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        link.focus()
+        p.keyboard.press('Enter')
+        expect(p.locator(NAO)).to_be_focused()
+        assert 'permitidas' in p.locator('.af-priv strong').inner_text()
+        assert p.is_visible(SIM) and p.url == BASE + pagina
+        link.click()
+        assert not p.is_visible('.af-priv')
+        assert validar(p)['page_view'] == 1
+    assert not erros, erros
+    c.close()
+    print('OK |', largura, 'px | link de privacidade nas quatro páginas e permissão preservada')
 
 
 def tempo(browser):
@@ -271,7 +300,7 @@ def previa_local(browser):
     assert 'Etapa aberta · Quero Aprender / Educação Financeira / FAÇA' in p.locator('.af-rodape ol').text_content()
     expect(p.locator('.af-rodape dt')).to_have_count(3)
     assert p.locator('.af-rodape time').count() >= 3
-    p.click('.af-rodape button')
+    p.click('a.af-privacidade')
     p.click(NAO)
     assert not p.locator('.af-rodape li').count()
     assert not eventos(p) and not erros, erros
@@ -300,6 +329,8 @@ if __name__ == '__main__':
         navegador = pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None)
         try:
             privacidade(navegador)
+            link_privacidade(navegador, 390)
+            link_privacidade(navegador, 1280)
             tempo(navegador)
             calculadora(navegador, 1280)
             calculadora(navegador, 360)
