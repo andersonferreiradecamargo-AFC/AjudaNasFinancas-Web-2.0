@@ -193,6 +193,66 @@ input {
 /* QUESTIONÁRIO */
 /* ============================= */
 
+#areaInformacoes {
+    line-height: 1.5;
+    color: #412d21;
+    scroll-margin-top: 60px;
+}
+
+#areaInformacoes ol { padding-left: 1.5em; }
+#areaInformacoes li + li { margin-top: 5px; }
+#areaInformacoes .dica-taxa {
+    padding-left: 12px;
+    border-left: 4px solid #8b5a2b;
+}
+
+.exemplos-calculo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exemplos-calculo article {
+    display: flex;
+    flex-direction: column;
+    background: #fffbf2;
+    border: 1px solid #d4c4a0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.exemplos-calculo h4 { margin: 0; font-size: 1.05em; }
+.exemplos-calculo p { margin: 8px 0 12px; }
+#areaInformacoes dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 12px 0 0;
+}
+
+#areaInformacoes dt { font-weight: bold; }
+#areaInformacoes dd { margin: 0; }
+#areaInformacoes article dl { margin: auto 0 14px; }
+.exemplos-calculo dd { text-align: right; font-variant-numeric: tabular-nums; }
+.exemplos-calculo .resultado-exemplo strong { white-space: nowrap; }
+.exemplos-calculo .resultado-exemplo {
+    border-top: 1px solid #d4c4a0;
+    margin: 0;
+    padding-top: 12px;
+    color: #205538;
+}
+
+#areaInformacoes summary {
+    font-weight: bold;
+    color: #5d4037;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+@media (max-width: 800px) {
+    .exemplos-calculo { grid-template-columns: 1fr; }
+}
+
 #questoes {
     background: #8d6e63;
     color: white;

@@ -139,6 +139,61 @@ def tempo(browser):
     c.close()
 
 
+def calculadora(browser, largura):
+    c, p, tags, erros = ambiente(browser, largura)
+    p.goto(BASE + 'calcular/index.html')
+    p.click(SIM)
+    p.click('#info')
+    info = p.locator('#areaInformacoes')
+    assert info.is_visible() and p.get_attribute('#info', 'aria-expanded') == 'true'
+    assert info.locator('article').count() == 2
+    assert 'Capital, Taxa e Montante' in info.inner_text()
+    assert '2 meses' in info.inner_text()
+    info.locator('summary').click()
+    assert info.locator('details dt').count() == 5
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    p.click('#info')
+    assert not info.is_visible()
+
+    campos = ['capital', 'taxa', 'tempo', 'juros', 'montante']
+    casos = [(0,1,2), (0,1,4), (0,2,4), (1,2,4), (0,1,3),
+             (0,2,3), (1,2,3), (1,3,4), (2,3,4)]
+    for tipo, valores in [('simples', [1000, 5, 2, 100, 1100]),
+                          ('compostos', [1000, 5, 2, 102.5, 1102.5])]:
+        p.check('#' + tipo)
+        for conhecidos in casos:
+            p.click('#limpar')
+            for i in conhecidos:
+                p.fill('#' + campos[i], str(valores[i]))
+            antes = validar(p)['calculo_realizado']
+            p.click('#calcular')
+            saida = [p.input_value('#' + campo) for campo in campos]
+            assert all(saida) and list(map(float, saida)) == valores, (tipo, conhecidos, saida)
+            assert validar(p)['calculo_realizado'] == antes + 1
+
+    # Ao apagar campos, os dados da conta anterior não podem reaparecer.
+    p.check('#simples')
+    for campo in ['tempo', 'juros', 'montante']:
+        p.fill('#' + campo, '')
+    p.click('#calcular')
+    assert all(not p.input_value('#' + campo) for campo in ['tempo', 'juros', 'montante'])
+    p.fill('#montante', '1100')
+    p.click('#calcular')
+    assert p.input_value('#tempo') == '2'
+    assert p.input_value('#juros') == '100.00'
+    p.fill('#tempo', '')
+    p.fill('#juros', '')
+    p.fill('#taxa', '0')
+    p.fill('#montante', '1000')
+    p.click('#calcular')
+    assert not p.input_value('#tempo') and p.input_value('#juros') == '0.00'
+    p.click('#questoes')
+    assert p.locator('[data-questao="1"]').is_visible()
+    assert len(tags) == 1 and not erros, erros
+    print('OK | calculadora', largura, 'px | informações, 18 casos, campos apagados, taxa zero e questionário')
+    c.close()
+
+
 def uso(browser, largura):
     c, p, tags, erros = ambiente(browser, largura)
     p.goto(BASE)
@@ -246,6 +301,8 @@ if __name__ == '__main__':
         try:
             privacidade(navegador)
             tempo(navegador)
+            calculadora(navegador, 1280)
+            calculadora(navegador, 360)
             uso(navegador, 1280)
             uso(navegador, 390)
             previa_local(navegador)

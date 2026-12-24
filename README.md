@@ -73,7 +73,7 @@ Antes do uso escolar, alinhe com a escola o aviso de privacidade, as autorizaç�
 
 Os testes usam Chromium e Playwright para Python. Na raiz, com o Playwright e seu Chromium instalados, execute `python testes/estatisticas.py`. A variável de ambiente `CHROMIUM` também aceita o caminho de um executável local. As rotas do site são simuladas com os arquivos desta versão e o carregamento externo do Google é interceptado. Os testes verificam a fila de eventos e o comportamento do navegador, sem enviar visitas para a propriedade.
 
-As regras e os arquivos JavaScript do jogo R92 foram mantidos. A integração observa apenas as telas e a posição do mês. A calculadora e os módulos também mantêm seus scripts originais.
+As regras e os arquivos JavaScript do jogo R92 foram mantidos. A integração observa apenas as telas e a posição do mês. Os módulos mantêm seus scripts originais. Na calculadora, a seção **Informações** traz dois exemplos. Quando o montante é conhecido, a calculadora preenche também o tempo, a taxa ou o capital em um único clique se os dados permitirem. Os campos apagados deixam de reutilizar valores do cálculo anterior.
 
 ### Referências do Google
 

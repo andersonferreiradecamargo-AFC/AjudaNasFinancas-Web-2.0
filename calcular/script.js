@@ -76,78 +76,79 @@ limpar.addEventListener("click", function () {
 // CALCULAR
 // =====================================================
 
-calcular.addEventListener("click", function () {
-
-    const cCampo = numero(capital);
-    const iCampo = numero(taxa);
-    const tCampo = numero(tempo);
-    const jCampo = numero(juros);
-    const mCampo = numero(montante);
-
-// =================================================
-// ATUALIZA A MEMÃƒâ€œRIA
-// MantÃƒÂ©m a precisÃƒÂ£o completa dos resultados.
-// =================================================
-
-function atualizarMemoria(valorCampo, valorMemoria, novoValor) {
-
-    if (valorCampo === null) {
-        return valorMemoria;
+// Um campo apagado é uma incógnita. Só preservamos as casas decimais
+// internas enquanto o usuário mantiver o valor exibido naquele campo.
+function valorAtual(campo, anterior, escala = 1) {
+    const digitado = numero(campo);
+    if (digitado === null) return null;
+    if (anterior !== null && digitado === arredondar(anterior * escala)) {
+        return anterior;
     }
-
-    // Se o valor que estÃƒÂ¡ na tela ÃƒÂ© exatamente o
-    // resultado arredondado anteriormente pelo programa,
-    // mantÃƒÂ©m o valor interno completo.
-    if (
-        valorMemoria !== null &&
-        valorCampo === arredondar(valorMemoria)
-    ) {
-        return valorMemoria;
-    }
-
-    return novoValor;
+    return digitado / escala;
 }
 
+function completarComMontante() {
+    const { taxa: i, tempo: t, montante: m } = memoria;
+    let c = memoria.capital;
+    if (c === null) {
+        if (memoria.juros !== null) {
+            c = m - memoria.juros;
+        } else {
+            if (i === null || t === null) return;
+            const fator = simples.checked ? 1 + i * t : Math.pow(1 + i, t);
+            if (fator === 0 || !Number.isFinite(fator)) return;
+            c = m / fator;
+        }
+        if (!Number.isFinite(c)) return;
+        memoria.capital = c;
+        capital.value = arredondar(c).toFixed(2);
+    }
 
-memoria.capital =
-    atualizarMemoria(
-        cCampo,
-        memoria.capital,
-        cCampo
-    );
+    const rendimento = m - c;
+    if (!Number.isFinite(rendimento)) return;
+    if (memoria.juros === null) {
+        memoria.juros = rendimento;
+        juros.value = arredondar(rendimento).toFixed(2);
+    }
 
+    // Se houver taxa ou tempo, calcular o outro campo no mesmo clique.
+    if (c === 0) return;
+    if (t === null && i !== null && i !== 0) {
+        const prazo = simples.checked
+            ? rendimento / (c * i)
+            : Math.log(m / c) / Math.log1p(i);
+        if (Number.isFinite(prazo)) {
+            memoria.tempo = prazo;
+            tempo.value = arredondar(prazo);
+        }
+    } else if (i === null && t !== null && t !== 0) {
+        const percentual = simples.checked
+            ? rendimento / (c * t)
+            : Math.pow(m / c, 1 / t) - 1;
+        if (Number.isFinite(percentual * 100)) {
+            memoria.taxa = percentual;
+            taxa.value = arredondar(percentual * 100);
+        }
+    }
+}
 
-memoria.taxa =
-    atualizarMemoria(
-        iCampo,
-        memoria.taxa,
-        iCampo / 100
-    );
+calcular.addEventListener("click", function () {
+    const cCampo = valorAtual(capital, memoria.capital);
+    const iCampo = valorAtual(taxa, memoria.taxa, 100);
+    const tCampo = valorAtual(tempo, memoria.tempo);
+    const jCampo = valorAtual(juros, memoria.juros);
+    const mCampo = valorAtual(montante, memoria.montante);
 
+    memoria.capital = cCampo;
+    memoria.taxa = iCampo;
+    memoria.tempo = tCampo;
+    memoria.juros = jCampo;
+    memoria.montante = mCampo;
 
-memoria.tempo =
-    atualizarMemoria(
-        tCampo,
-        memoria.tempo,
-        tCampo
-    );
-
-
-memoria.juros =
-    atualizarMemoria(
-        jCampo,
-        memoria.juros,
-        jCampo
-    );
-
-
-memoria.montante =
-    atualizarMemoria(
-        mCampo,
-        memoria.montante,
-        mCampo
-    );
-
+    if (mCampo !== null) {
+        completarComMontante();
+        return;
+    }
 
     // =================================================
     // JUROS SIMPLES
@@ -206,27 +207,6 @@ memoria.montante =
             memoria.montante = m;
 
             montante.value = arredondar(m).toFixed(2);
-
-            return;
-        }
-
-
-        // ---------------------------------------------
-        // C + M
-        // Descobrir J
-        // ---------------------------------------------
-
-        if (
-            c !== null &&
-            m !== null &&
-            jCampo === null
-        ) {
-
-            j = m - c;
-
-            memoria.juros = j;
-
-            juros.value = arredondar(j).toFixed(2);
 
             return;
         }
@@ -349,27 +329,6 @@ memoria.montante =
 
 
         // ---------------------------------------------
-        // M + C
-        // Descobrir J
-        // ---------------------------------------------
-
-        if (
-            c !== null &&
-            m !== null &&
-            jCampo === null
-        ) {
-
-            j = m - c;
-
-            memoria.juros = j;
-
-            juros.value = arredondar(j).toFixed(2);
-
-            return;
-        }
-
-
-        // ---------------------------------------------
         // J + i + t
         // Descobrir C e M
         // ---------------------------------------------
@@ -394,89 +353,6 @@ memoria.montante =
 
             capital.value = arredondar(c).toFixed(2);
             montante.value = arredondar(m).toFixed(2);
-
-            return;
-        }
-
-
-        // ---------------------------------------------
-        // M + i + t
-        // Descobrir C e J
-        // ---------------------------------------------
-
-        if (
-            cCampo === null &&
-            m !== null &&
-            i !== null &&
-            t !== null
-        ) {
-
-            c =
-                m /
-                Math.pow(1 + i, t);
-
-            j = m - c;
-
-            memoria.capital = c;
-            memoria.juros = j;
-
-            capital.value = arredondar(c).toFixed(2);
-            juros.value = arredondar(j).toFixed(2);
-
-            return;
-        }
-
-
-        // ---------------------------------------------
-        // C + M + t
-        // Descobrir i e J
-        // ---------------------------------------------
-
-        if (
-            c !== null &&
-            m !== null &&
-            t !== null &&
-            iCampo === null
-        ) {
-
-            i =
-                Math.pow(m / c, 1 / t) - 1;
-
-            j = m - c;
-
-            memoria.taxa = i;
-            memoria.juros = j;
-
-            taxa.value = arredondar(i * 100);
-            juros.value = arredondar(j).toFixed(2);
-
-            return;
-        }
-
-
-        // ---------------------------------------------
-        // C + M + i
-        // Descobrir t e J
-        // ---------------------------------------------
-
-        if (
-            c !== null &&
-            m !== null &&
-            i !== null &&
-            tCampo === null
-        ) {
-
-            t =
-                Math.log(m / c) /
-                Math.log(1 + i);
-
-            j = m - c;
-
-            memoria.tempo = t;
-            memoria.juros = j;
-
-            tempo.value = arredondar(t);
-            juros.value = arredondar(j).toFixed(2);
 
             return;
         }
@@ -869,6 +745,7 @@ botaoInfo.addEventListener("click", function () {
     if (areaInformacoes.style.display === "none") {
 
         areaInformacoes.style.display = "block";
+        botaoInfo.setAttribute("aria-expanded", "true");
 
         areaInformacoes.scrollIntoView({
             behavior: "smooth"
@@ -877,6 +754,7 @@ botaoInfo.addEventListener("click", function () {
     } else {
 
         areaInformacoes.style.display = "none";
+        botaoInfo.setAttribute("aria-expanded", "false");
 
     }
 

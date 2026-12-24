@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="icone.png">
     <title>Ajuda nas Finanças</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2.1">
 
     <link rel="stylesheet" href="../assets/estatisticas.css">
     <script defer src="../assets/estatisticas.js" data-pagina="calculadora"></script>
@@ -142,51 +142,62 @@
     </div>
 
 
-    <button type="button" id="info">
+    <button type="button" id="info" aria-controls="areaInformacoes" aria-expanded="false">
         INFORMAÇÕES
     </button>
-    
-    <div id="areaInformacoes" style="display: none;">
 
-    <h2>Informações</h2>
+    <section id="areaInformacoes" aria-labelledby="tituloInformacoes" style="display: none;">
+        <h2 id="tituloInformacoes">Como usar a calculadora</h2>
+        <ol>
+            <li>Escolha <strong>Juros Simples</strong> ou <strong>Juros Compostos</strong>.</li>
+            <li>Digite os valores que você conhece. Você também pode preencher os campos
+                <strong>Juros</strong> e <strong>Montante</strong>.</li>
+            <li>Deixe em branco os campos que quer descobrir. Clique em
+                <strong>CALCULAR</strong> e veja os resultados nesses mesmos campos.</li>
+        </ol>
+        <p class="dica-taxa">Para uma taxa de <strong>5% ao mês</strong>, digite <strong>5</strong>
+            em Taxa (%) e informe o tempo em meses. Se a taxa for anual, use anos.</p>
 
-    <p>
-        Esta calculadora foi desenvolvida para auxiliar no estudo de
-        Matemática Financeira.
-    </p>
-
-    <p>
-        Você pode utilizar a calculadora para resolver problemas de
-        <strong>Juros Simples</strong> e <strong>Juros Compostos</strong>.
-    </p>
-
-    <p>
-        Preencha os valores que você já conhece e deixe em branco
-        o valor que deseja descobrir.
-    </p>
-
-    <p>
-        <strong>Capital:</strong> valor inicial aplicado.
-    </p>
-
-    <p>
-        <strong>Taxa:</strong> percentual de juros aplicado.
-    </p>
-
-    <p>
-        <strong>Tempo:</strong> período da aplicação.
-    </p>
-
-    <p>
-        <strong>Juros:</strong> valor obtido pela aplicação dos juros.
-    </p>
-
-    <p>
-        <strong>Montante:</strong> capital mais os juros.
-    </p>
-
-</div>
-
+        <h3>Exemplos com juros simples de 5% ao mês</h3>
+        <div class="exemplos-calculo">
+            <article>
+                <h4>Quanto vou receber?</h4>
+                <p>Preencha <strong>Capital, Taxa e Tempo</strong>. Deixe Juros e Montante em branco.</p>
+                <dl>
+                    <dt>Capital</dt><dd>1000</dd>
+                    <dt>Taxa (%)</dt><dd>5</dd>
+                    <dt>Tempo</dt><dd>2</dd>
+                </dl>
+                <p class="resultado-exemplo">Ao clicar em <strong>CALCULAR</strong>, aparecem
+                    <strong>R$ 100,00</strong> de juros e um montante de <strong>R$ 1.100,00</strong>.</p>
+            </article>
+            <article>
+                <h4>Em quanto tempo chego a R$&nbsp;1.100,00?</h4>
+                <p>Preencha <strong>Capital, Taxa e Montante</strong>. Deixe Tempo e Juros em branco.</p>
+                <dl>
+                    <dt>Capital</dt><dd>1000</dd>
+                    <dt>Taxa (%)</dt><dd>5</dd>
+                    <dt>Montante</dt><dd>1100</dd>
+                </dl>
+                <p class="resultado-exemplo">Clique em <strong>CALCULAR</strong>. Você chega a esse montante
+                    em <strong>2 meses</strong>, com <strong>R$ 100,00</strong> de juros.</p>
+            </article>
+        </div>
+        <p>Se você já sabe o <strong>montante</strong>, preencha mais dois campos entre
+            <strong>Capital, Taxa e Tempo</strong>. Com esses dados, a calculadora pode encontrar
+            o valor que falta e os juros.</p>
+        <p>Antes de testar outro exemplo, clique em <strong>LIMPAR</strong>.</p>
+        <details>
+            <summary>O que significa cada campo?</summary>
+            <dl>
+                <dt>Capital</dt><dd>Valor inicial aplicado ou emprestado.</dd>
+                <dt>Taxa (%)</dt><dd>Percentual de juros por período.</dd>
+                <dt>Tempo</dt><dd>Número de períodos, como meses ou anos.</dd>
+                <dt>Juros</dt><dd>Valor recebido ou pago pelo uso do dinheiro.</dd>
+                <dt>Montante</dt><dd>Soma do capital com os juros.</dd>
+            </dl>
+        </details>
+    </section>
 
     <button type="button" id="questoes">
         QUESTIONÁRIO
@@ -677,7 +688,7 @@
 </div>
 
 
-<script src="script.js"></script>
+<script src="script.js?v=2.1"></script>
 
 </body>
 
