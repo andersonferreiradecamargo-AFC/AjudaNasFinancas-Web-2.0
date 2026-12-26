@@ -8,6 +8,7 @@
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/sobre.css" rel="stylesheet"/>
 <link href="css/dlf.css" rel="stylesheet"/>
+<link href="css/simulados.css?v=download-1" rel="stylesheet"/>
 <link href="css/modulos/juros-simples-faca.css" rel="stylesheet"/>
 <link href="css/modulos/juros-compostos.css" rel="stylesheet"/>
 <link rel="stylesheet" href="css/modulos/educacao-financeira.css"/>
@@ -55,7 +56,7 @@
 <nav aria-label="Navegação principal" class="menu-principal">
 <a class="menu-item" href="../index.html">⌂ <span>Início</span></a>
 <a class="menu-item ativo" href="#porcentagem" data-menu-modulos aria-current="location">📖 <span>Módulos</span></a>
-<a class="menu-item" href="#porcentagem">▥ <span>Simulados</span></a>
+<a class="menu-item" href="#simulados" data-menu-simulados>▥ <span>Simulados</span></a>
 <a class="menu-item" href="#dlf" data-menu-dlf>💡 <span>Dicas</span></a>
 <a class="menu-item" href="#sobre" data-menu-sobre>⚙ <span>Sobre</span></a>
 </nav>
@@ -107,6 +108,73 @@
   </div>
   <details class="dlf-fontes"><summary>Fontes e referências</summary><p>Conceitos em linguagem didática e exemplos fictícios, para fins educacionais.</p><ul id="dlf-fontes-lista"></ul></details>
   <noscript><p>Ative o JavaScript para consultar as palavras e praticar as situações.</p></noscript>
+</section>
+<section id="simulados" class="sim-conteudo" aria-labelledby="sim-titulo" tabindex="-1">
+  <h2 id="sim-titulo">Simulados de Matemática Financeira</h2>
+  <div id="sim-config">
+    <p id="sim-retorno-aviso" class="sim-explicacao" role="status" hidden></p>
+    <h3>O que você deseja fazer?</h3>
+    <div class="sim-opcoes" role="group" aria-label="Formato do simulado">
+      <button type="button" class="sim-modo" data-sim-formato="online" aria-pressed="true"><span aria-hidden="true">📝</span><span><strong>Resolver online</strong><small>Pratique com questões interativas.</small></span></button>
+      <button type="button" class="sim-modo" data-sim-formato="arquivo" aria-pressed="false"><span aria-hidden="true">📄</span><span><strong>Gerar atividades</strong><small>Prepare material para impressão ou edição.</small></span></button>
+    </div>
+    <div id="sim-online-config">
+      <h3>Como você deseja realizar o simulado?</h3>
+      <div class="sim-opcoes" role="group" aria-label="Modalidade de resolução">
+        <button type="button" class="sim-modo" data-sim-modo="estudo" aria-pressed="true"><span aria-hidden="true">📖</span><span><strong>Modo Estudo</strong><small>Aprenda enquanto resolve as questões.</small></span></button>
+        <button type="button" class="sim-modo" data-sim-modo="avaliacao" aria-pressed="false"><span aria-hidden="true">📋</span><span><strong>Modo Avaliação</strong><small>Teste seus conhecimentos.</small></span></button>
+      </div>
+      <div class="sim-explicacao" id="sim-modo-explicacao" aria-live="polite"></div>
+    </div>
+    <h3>Configure suas questões</h3>
+    <div class="sim-filtros">
+      <label>Conteúdo<select id="sim-tema"><option value="todos">Todos os conteúdos</option><option value="porcentagem">Porcentagem</option><option value="simples">Juros simples</option><option value="compostos">Juros compostos</option><option value="comparacao">Comparação entre regimes de juros</option></select></label>
+      <label>Nível de dificuldade<select id="sim-nivel"><option value="todos">Todos os níveis</option><option value="basico">Básico</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select></label>
+      <label>Quantidade de questões<select id="sim-quantidade"></select></label>
+    </div>
+    <p id="sim-disponiveis" class="sim-nota" aria-live="polite"></p>
+    <div id="sim-arquivo-config" hidden>
+      <h3>Personalize o material</h3>
+      <div class="sim-filtros sim-documento">
+        <label>Nome da escola (opcional)<input id="sim-escola" type="text" maxlength="100" placeholder="Nome da escola"></label>
+        <label>Título da atividade<input id="sim-doc-titulo" type="text" maxlength="100" value="Simulado de Matemática Financeira"></label>
+      </div>
+      <div class="sim-checkboxes"><label><input type="checkbox" id="sim-gabarito" checked> Gabarito separado</label><label><input type="checkbox" id="sim-resolucao"> Resolução comentada separada</label></div>
+      <p class="sim-nota">Gere a atividade uma vez e escolha o formato. Assim, o PDF e o Word terão as mesmas questões e alternativas.</p>
+    </div>
+    <button class="sim-primario" id="sim-iniciar" type="button">Iniciar simulado</button>
+  </div>
+  <div id="sim-execucao" hidden>
+    <div class="sim-cabecalho-questao"><span id="sim-modo-atual"></span><a id="sim-abrir-calculadora" href="../calcular/index.html?origem=simulado">Abrir calculadora</a></div>
+    <p id="sim-calculadora-aviso" class="sim-nota" role="alert" hidden></p>
+    <div class="sim-cabecalho-questao"><strong id="sim-progresso" aria-live="polite"></strong><span id="sim-tema-atual"></span></div>
+    <progress id="sim-barra" value="0" max="10" aria-label="Progresso do simulado"></progress>
+    <h3 id="sim-enunciado" tabindex="-1"></h3>
+    <p class="sim-nota">Quando necessário, arredonde valores monetários ao centavo apenas no final.</p>
+    <fieldset id="sim-alternativas" aria-label="Alternativas"></fieldset>
+    <div id="sim-feedback" role="status" hidden></div>
+    <div class="sim-acoes"><button type="button" class="sim-secundario" id="sim-voltar">Questão anterior</button><button type="button" class="sim-primario" id="sim-verificar">Verificar resposta</button><button type="button" class="sim-primario" id="sim-proxima">Próxima questão</button></div>
+    <button type="button" class="sim-link" id="sim-cancelar">Voltar à configuração</button>
+  </div>
+  <div id="sim-resultado" hidden>
+    <h3 tabindex="-1" id="sim-resultado-titulo">Simulado concluído!</h3>
+    <div id="sim-pontuacao" class="sim-pontuacao"></div>
+    <h3>Confira suas respostas</h3>
+    <div id="sim-revisao"></div>
+    <div class="sim-acoes"><button class="sim-primario" id="sim-refazer" type="button">Novo simulado</button></div>
+  </div>
+  <div id="sim-material" hidden>
+    <h3 tabindex="-1" id="sim-material-titulo">Atividade pronta</h3>
+    <p class="sim-nota" id="sim-material-info"></p>
+    <div class="sim-opcoes">
+      <a class="sim-modo sim-download" id="sim-pdf" download="Ajuda_nas_Financas_Simulado.pdf"><span aria-hidden="true">📄</span><span><strong>Baixar PDF (.pdf)</strong><small>Arquivo A4 pronto para impressão.</small></span></a>
+      <a class="sim-modo sim-download" id="sim-word" download="Ajuda_nas_Financas_Simulado.docx"><span aria-hidden="true">📝</span><span><strong>Baixar Word (.docx)</strong><small>Edite o cabeçalho, as questões e o logotipo.</small></span></a>
+    </div>
+    <p id="sim-download-aviso" class="sim-nota" role="status" hidden></p>
+    <div class="sim-acoes"><button type="button" class="sim-secundario" id="sim-material-voltar">Voltar à configuração</button><button type="button" class="sim-secundario" id="sim-novo-material">Sortear outra atividade</button></div>
+    <div id="sim-previa"></div>
+  </div>
+  <noscript><p>Ative o JavaScript para usar os Simulados.</p></noscript>
 </section>
 <section class="modulo" id="porcentagem">
 <h2>Módulo 1 — Porcentagem</h2>
@@ -1468,5 +1536,8 @@
 <script src="js/sobre.js"></script>
 <script src="js/dlf-dados.js"></script>
 <script src="js/dlf.js"></script>
+<script src="js/simulados-dados.js"></script>
+<script src="js/simulados-arquivos.js?v=download-1"></script>
+<script src="js/simulados.js?v=download-1"></script>
 </body>
 </html>

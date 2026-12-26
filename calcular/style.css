@@ -447,3 +447,8 @@ input {
 .voltar-inicio:hover {
     background-color: #523824;
 }
+/* Acesso de apoio vindo dos Simulados, sem modificar a calculadora normal. */
+.voltar-inicio.voltar-simulado {position:sticky;top:10px;z-index:10;background:#1269a9;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.voltar-inicio.voltar-simulado:hover {background:#0c578c}
+.calc-apoio-simulado {margin:0 0 16px;padding:12px 14px;border-left:4px solid #1269a9;border-radius:8px;background:#eaf4ff;color:#163957;line-height:1.5;font-size:.95rem}
+.calc-apoio-simulado[hidden] {display:none!important}

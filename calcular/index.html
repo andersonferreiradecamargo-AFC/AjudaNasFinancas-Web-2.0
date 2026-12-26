@@ -10,14 +10,14 @@
     <link rel="icon" type="image/png" href="icone.png">
     <title>Ajuda nas Finanças</title>
 
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=2.1-retorno-1">
 
     <link rel="stylesheet" href="../assets/estatisticas.css">
     <script defer src="../assets/estatisticas.js" data-pagina="calculadora"></script>
 </head>
 
 <body>
-    <a href="../index.html" class="voltar-inicio">
+    <a href="../index.html" class="voltar-inicio" id="calc-voltar">
     ← Voltar ao início
     </a>
 
@@ -26,6 +26,7 @@
     <h1>Ajuda nas Finanças</h1>
 
     <h2>Calculadora Financeira</h2>
+    <p id="calc-apoio-simulado" class="calc-apoio-simulado" hidden>Use a calculadora como apoio. Ao clicar em Voltar ao simulado, você encontrará a mesma questão e as respostas que já registrou nesta aba.</p>
 
     <!-- ============================= -->
     <!-- TIPO DE JUROS -->
@@ -689,6 +690,16 @@
 
 
 <script src="script.js?v=2.1"></script>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get("origem")!=="simulado")return;
+  var voltar=document.getElementById("calc-voltar");
+  voltar.href="../aprender/index.html?retorno=calculadora#simulados";
+  voltar.textContent="← Voltar ao simulado";
+  voltar.classList.add("voltar-simulado");
+  document.getElementById("calc-apoio-simulado").hidden=false;
+})();
+</script>
 
 </body>
 
