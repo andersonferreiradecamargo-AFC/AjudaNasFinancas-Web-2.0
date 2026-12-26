@@ -1,0 +1,74 @@
+/* DLF — integração com a área principal e cores internas das categorias. */
+.dlf-conteudo {display:none}
+main.dlf-aberto > .dlf-conteudo, #dlf:target {display:block}
+main.dlf-aberto > :not(.introducao):not(.dlf-conteudo) {display:none !important}
+main.dlf-aberto {background:#fff; border-radius:24px; box-shadow:0 10px 34px rgba(31,41,55,.10); padding:28px 30px 29px; max-width:1160px}
+@supports selector(main:has(> #dlf:target)) {
+  main:has(> #dlf:target)>:not(.introducao):not(.dlf-conteudo){display:none!important}
+  main:has(> #dlf:target){background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(31,41,55,.10);padding:28px 30px 29px}
+  body:has(#dlf:target) [data-menu-modulos]{background:rgba(255,255,255,.92);color:#1f2937}
+  body:has(#dlf:target) [data-menu-dlf]{background:#0f8bd8;color:#fff}
+}
+.dlf-conteudo [hidden]{display:none!important}
+.dlf-conteudo{color:#374151;line-height:1.55}
+.dlf-conteudo h2{font-size:clamp(1.65rem,2.5vw,2.45rem);color:#102b52;line-height:1.18;margin:10px 0 8px}
+.dlf-conteudo h3{color:#102b52;font-size:1.2rem;line-height:1.25}
+.dlf-conteudo button,.dlf-conteudo input{font:inherit}
+.dlf-conteudo button{cursor:pointer}
+.dlf-conteudo :is(button,input,summary,a):focus-visible,.dlf-conteudo:focus-visible{outline:3px solid #0f65a9;outline-offset:3px}
+.dlf-intro{font-size:1rem;margin-bottom:20px}
+.dlf-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.dlf-modo{display:flex;align-items:center;gap:12px;text-align:left;padding:15px 18px;border:1px solid #c3d7e4;border-radius:13px;color:#254761;background:#f3f8fc;line-height:1.3}
+.dlf-modo[aria-pressed=true]{border:2px solid #1269a9;background:#e6f2ff;box-shadow:0 3px 9px rgba(18,105,169,.09);padding:14px 17px}
+.dlf-modo>span:first-child{font-size:1.8rem}
+.dlf-modo strong{display:block;font-size:1.08rem}
+.dlf-modo small{display:block;color:#4e667d;font-size:.89rem;margin-top:4px}
+.dlf-label{display:block;font-weight:700;color:#163957;margin-bottom:5px}
+.dlf-busca-area{display:flex;gap:8px}
+#dlf-busca{width:100%;min-width:0;border:1px solid #acbfce;border-radius:10px;padding:11px 14px;background:#fff;color:#1f2937}
+#dlf-limpar,.dlf-fechar{border:1px solid #b6cbda;background:#fff;color:#17466c;border-radius:8px;padding:8px 12px;font-weight:700}
+.dlf-categorias{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 10px}
+.dlf-categoria,.dlf-termo,.dlf-palavra,.dlf-consulta,.dlf-caso{--dlf-bg:#f1f5f9;--dlf-accent:#374151;--dlf-borda:#d2dae3}
+[data-dlf-categoria=banco]{--dlf-bg:#e8f3ff;--dlf-accent:#14598d;--dlf-borda:#a7cdeb}
+[data-dlf-categoria=seguro]{--dlf-bg:#f2e9ff;--dlf-accent:#6a2aa0;--dlf-borda:#d6b5f0}
+[data-dlf-categoria=matematica]{--dlf-bg:#e5f8ec;--dlf-accent:#17643e;--dlf-borda:#a8d9bd}
+[data-dlf-categoria=educacao]{--dlf-bg:#fff0e1;--dlf-accent:#974400;--dlf-borda:#efc295}
+[data-dlf-categoria=investimentos]{--dlf-bg:#e1f4f3;--dlf-accent:#12605d;--dlf-borda:#9dd6d3}
+.dlf-categoria{border:1px solid var(--dlf-borda);border-radius:9px;padding:8px 12px;color:var(--dlf-accent);background:var(--dlf-bg);font-size:.9rem!important;font-weight:700}
+.dlf-categoria[aria-pressed=true]{background:var(--dlf-accent);color:white;border-color:var(--dlf-accent)}
+.dlf-contagem{color:#586b7c;font-size:.9rem;margin:10px 0 12px}
+.dlf-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.dlf-termo{border:1px solid var(--dlf-borda);border-left:5px solid var(--dlf-accent);border-radius:13px;padding:16px 18px;background:var(--dlf-bg);min-width:0}
+.dlf-termo-cat{font-size:.84rem;font-weight:700;color:var(--dlf-accent);margin:0 0 5px}
+.dlf-termo h3{color:var(--dlf-accent);margin-bottom:8px}
+.dlf-definicao{font-size:1rem;line-height:1.5}
+.dlf-exemplo{margin-top:12px;padding-top:9px;border-top:1px solid var(--dlf-borda)}
+.dlf-exemplo summary{font-size:.93rem;color:var(--dlf-accent);font-weight:700;cursor:pointer}
+.dlf-exemplo p{padding-top:9px;font-size:.96rem}
+.dlf-vazio{grid-column:1/-1;background:#f2f6fa;border:1px solid #dae5ec;padding:18px;border-radius:10px}
+.dlf-ajuda{margin:0 0 14px;font-size:.98rem}
+.dlf-caso{border:1px solid var(--dlf-borda);border-left:5px solid var(--dlf-accent);background:#fff;border-radius:14px;padding:19px 20px;margin-bottom:16px}
+.dlf-caso h3{font-size:1.3rem;margin-bottom:10px}
+.dlf-caso-texto{line-height:1.85;margin-bottom:10px}
+.dlf-palavra{display:inline;border:1px solid var(--dlf-borda);border-radius:6px;padding:2px 6px;color:var(--dlf-accent);background:var(--dlf-bg);font-weight:700;text-decoration:underline;text-underline-offset:2px;line-height:1.35}
+.dlf-palavra[aria-expanded=true]{text-decoration:none;box-shadow:0 0 0 2px var(--dlf-accent)}
+.dlf-consulta{margin:12px 0;background:var(--dlf-bg);color:#263745;border:1px solid var(--dlf-borda);border-radius:10px;padding:14px}
+.dlf-consulta strong{color:var(--dlf-accent);display:block;font-size:1.08rem}
+.dlf-consulta p{margin-top:5px}
+.dlf-consulta-exemplo{font-size:.93rem}
+.dlf-fechar{margin-top:10px;font-size:.86rem!important}
+.dlf-pergunta{border:0;margin-top:12px;padding:12px 0 0;border-top:1px solid #dce5ec;min-width:0}
+.dlf-pergunta legend{float:left;width:100%;font-weight:700;color:#102b52;margin-bottom:10px;line-height:1.4}
+.dlf-alternativa{display:flex;align-items:center;gap:10px;clear:both;cursor:pointer;padding:9px 12px;border:1px solid #d6e1ea;border-radius:8px;margin-bottom:7px;color:#263745;background:#f9fbfd;min-height:44px}
+.dlf-alternativa input{accent-color:#1269a9;width:18px;height:18px;flex:0 0 18px}
+.dlf-alternativa:has(input:checked){border-color:#1269a9;background:#e6f2ff}
+.dlf-feedback{padding:10px 13px;border-radius:8px;font-size:.96rem;margin-top:9px}
+.dlf-certo{color:#185c39;background:#e1f6e7;border:1px solid #a9dbb8}
+.dlf-tente{color:#864100;background:#fff1db;border:1px solid #efcb96}
+.dlf-fontes{border-top:1px solid #dce5ec;margin-top:24px;padding-top:12px;color:#365873}
+.dlf-fontes summary{cursor:pointer;font-weight:700}
+.dlf-fontes p{margin-top:10px;font-size:.92rem}
+.dlf-fontes ul{padding-left:20px;margin-top:6px}
+.dlf-fontes a{color:#145c91;overflow-wrap:anywhere;font-size:.9rem}
+@media(max-width:800px){main.dlf-aberto,main:has(> #dlf:target){padding:19px 20px}.dlf-modo{padding:12px 14px}.dlf-modo[aria-pressed=true]{padding:11px 13px}}
+@media(max-width:600px){main.dlf-aberto,main:has(> #dlf:target){width:calc(100% - 24px);padding:17px 16px}.dlf-lista{grid-template-columns:1fr;gap:10px}.dlf-modos{grid-template-columns:1fr;gap:8px}.dlf-modo>span:first-child{font-size:1.4rem}.dlf-modo strong{font-size:1rem}.dlf-modo small{font-size:.87rem}.dlf-categorias{gap:6px}.dlf-categoria{padding:9px 10px}.dlf-caso{padding:15px 14px}.dlf-termo{padding:13px 14px}.dlf-caso-texto{line-height:1.9}}

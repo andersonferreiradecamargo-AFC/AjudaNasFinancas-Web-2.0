@@ -170,8 +170,8 @@
 
   function aprendizagem(signal) {
     function atualizar(inicial) {
-      if (location.hash === '#sobre') {
-        mudar({area_site: titulo + ' / Sobre'});
+      if (location.hash === '#sobre' || location.hash === '#dlf') {
+        mudar({area_site: titulo + (location.hash === '#dlf' ? ' / DLF' : ' / Sobre')});
         return;
       }
       const aberto = document.querySelector('section.modulo.modulo-aberto');

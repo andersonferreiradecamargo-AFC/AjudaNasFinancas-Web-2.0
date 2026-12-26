@@ -7,6 +7,7 @@
 <title>Ajuda nas Finanças 2.1</title>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/sobre.css" rel="stylesheet"/>
+<link href="css/dlf.css" rel="stylesheet"/>
 <link href="css/modulos/juros-simples-faca.css" rel="stylesheet"/>
 <link href="css/modulos/juros-compostos.css" rel="stylesheet"/>
 <link rel="stylesheet" href="css/modulos/educacao-financeira.css"/>
@@ -55,7 +56,7 @@
 <a class="menu-item" href="../index.html">⌂ <span>Início</span></a>
 <a class="menu-item ativo" href="#porcentagem" data-menu-modulos aria-current="location">📖 <span>Módulos</span></a>
 <a class="menu-item" href="#porcentagem">▥ <span>Simulados</span></a>
-<a class="menu-item" href="#porcentagem">💡 <span>Dicas</span></a>
+<a class="menu-item" href="#dlf" data-menu-dlf>💡 <span>Dicas</span></a>
 <a class="menu-item" href="#sobre" data-menu-sobre>⚙ <span>Sobre</span></a>
 </nav>
 <div class="cabecalho-frase">
@@ -86,6 +87,27 @@
 <p>Mais do que realizar cálculos, o ambiente busca promover a compreensão dos conceitos matemáticos, a interpretação da linguagem financeira, o pensamento crítico e o desenvolvimento da autonomia na tomada de decisões.</p>
 <section class="sobre-fundamentos" aria-labelledby="curriculo"><h3 id="curriculo">Fundamentação pedagógica</h3><p>A proposta pedagógica dialoga com a Base Nacional Comum Curricular (BNCC), o Referencial Curricular Gaúcho (RCG) e o Documento Orientador do Território Municipal de Passo Fundo (DOTM), considerando a educação financeira como Tema Contemporâneo Transversal e respeitando a progressão das aprendizagens nas diferentes etapas de ensino.</p><ul class="sobre-referencias"><li><a target="_blank" rel="noopener" href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">BNCC</a></li><li><a target="_blank" rel="noopener" href="https://educacao.rs.gov.br/upload/arquivos/202102/17175700-rcg-ef-completo.pdf">RCG</a></li><li><a target="_blank" rel="noopener" href="https://www.pmpf.rs.gov.br/educacao/wp-content/uploads/sites/43/2021/12/sme_doc_orientador_2019_final.pdf">DOTM de Passo Fundo</a></li></ul>
 <p class="sobre-fecho">Dessa forma, o Ajuda nas Finanças constitui um recurso de apoio ao ensino e à aprendizagem, destinado a estudantes e professores, integrando conhecimentos matemáticos, tecnologias digitais e situações presentes na vida cotidiana.</p></section></section>
+<section id="dlf" class="dlf-conteudo" aria-labelledby="dlf-titulo" tabindex="-1">
+  <h2 id="dlf-titulo">DLF — Dicas da Linguagem Financeira</h2>
+  <p class="dlf-intro">Entenda as palavras que aparecem nos bancos, seguros, contratos e nas escolhas financeiras do dia a dia.</p>
+  <div class="dlf-modos" role="group" aria-label="O que você quer explorar?">
+    <button type="button" class="dlf-modo" id="dlf-modo-palavras" aria-pressed="true" aria-controls="dlf-palavras"><span aria-hidden="true">📖</span><span><strong>Palavras financeiras</strong><small>Descubra os significados</small></span></button>
+    <button type="button" class="dlf-modo" id="dlf-modo-casos" aria-pressed="false" aria-controls="dlf-casos"><span aria-hidden="true">📄</span><span><strong>Situações do cotidiano</strong><small>Interprete contratos e escolhas</small></span></button>
+  </div>
+  <div id="dlf-palavras">
+    <label for="dlf-busca" class="dlf-label">Buscar uma palavra</label>
+    <div class="dlf-busca-area"><input id="dlf-busca" type="search" placeholder="Ex.: amortização, franquia, juros…" autocomplete="off"><button id="dlf-limpar" type="button" hidden>Limpar</button></div>
+    <div class="dlf-categorias" id="dlf-categorias" role="group" aria-label="Categorias"></div>
+    <p id="dlf-contagem" class="dlf-contagem" aria-live="polite"></p>
+    <div id="dlf-lista" class="dlf-lista"></div>
+  </div>
+  <div id="dlf-casos" hidden>
+    <p class="dlf-ajuda">Toque ou clique nas palavras coloridas para consultar seus significados. Depois, experimente responder.</p>
+    <div id="dlf-situacoes"></div>
+  </div>
+  <details class="dlf-fontes"><summary>Fontes e referências</summary><p>Conceitos em linguagem didática e exemplos fictícios, para fins educacionais.</p><ul id="dlf-fontes-lista"></ul></details>
+  <noscript><p>Ative o JavaScript para consultar as palavras e praticar as situações.</p></noscript>
+</section>
 <section class="modulo" id="porcentagem">
 <h2>Módulo 1 — Porcentagem</h2>
 <p class="modulo-subtitulo">
@@ -1444,5 +1466,7 @@
 <script src="js/modulos/juros-simples/juros-simples-progresso.js"></script>
 <script src="js/modulos/juros-compostos/juros-compostos.js"></script>
 <script src="js/sobre.js"></script>
+<script src="js/dlf-dados.js"></script>
+<script src="js/dlf.js"></script>
 </body>
 </html>

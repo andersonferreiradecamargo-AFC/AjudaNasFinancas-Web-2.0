@@ -1,27 +1,30 @@
-/* Sobre usa o menu existente e mantém o estado dos módulos durante a visita. */
+/* Navegação das seções de aprendizagem, preservando o estado dos módulos. */
 (function () {
     "use strict";
-    const secao = document.getElementById("sobre");
-    const main = secao && secao.parentElement;
-    const menuSobre = document.querySelector("[data-menu-sobre]");
-    const menuModulos = document.querySelector("[data-menu-modulos]");
-    if (!main || !menuSobre || !menuModulos) return;
+    const sobre = document.getElementById("sobre");
+    const dlf = document.getElementById("dlf");
+    const main = sobre && sobre.parentElement;
+    const menus = {
+        sobre: document.querySelector("[data-menu-sobre]"),
+        dlf: document.querySelector("[data-menu-dlf]"),
+        modulos: document.querySelector("[data-menu-modulos]")
+    };
+    if (!main || !menus.sobre || !menus.modulos) return;
 
     function atualizar(reposicionar) {
-        const sobreAberto = location.hash === "#sobre";
-        main.classList.toggle("sobre-aberto", sobreAberto);
-        menuSobre.classList.toggle("ativo", sobreAberto);
-        menuModulos.classList.toggle("ativo", !sobreAberto);
-        if (sobreAberto) {
-            menuSobre.setAttribute("aria-current", "location");
-            menuModulos.removeAttribute("aria-current");
-            if (reposicionar) {
-                secao.focus({preventScroll: true});
-                window.scrollTo({top: 0, behavior: "auto"});
-            }
-        } else {
-            menuModulos.setAttribute("aria-current", "location");
-            menuSobre.removeAttribute("aria-current");
+        const pagina = location.hash === "#sobre" ? "sobre" :
+            (location.hash === "#dlf" && dlf && menus.dlf ? "dlf" : "modulos");
+        main.classList.toggle("sobre-aberto", pagina === "sobre");
+        main.classList.toggle("dlf-aberto", pagina === "dlf");
+        Object.entries(menus).forEach(([chave, menu]) => {
+            if (!menu) return;
+            menu.classList.toggle("ativo", pagina === chave);
+            if (pagina === chave) menu.setAttribute("aria-current", "location");
+            else menu.removeAttribute("aria-current");
+        });
+        if (reposicionar && pagina !== "modulos") {
+            (pagina === "sobre" ? sobre : dlf).focus({preventScroll: true});
+            window.scrollTo({top:0,behavior:"auto"});
         }
     }
     atualizar(false);
