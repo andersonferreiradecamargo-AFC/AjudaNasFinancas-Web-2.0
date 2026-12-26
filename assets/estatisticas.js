@@ -170,6 +170,10 @@
 
   function aprendizagem(signal) {
     function atualizar(inicial) {
+      if (location.hash === '#sobre') {
+        mudar({area_site: titulo + ' / Sobre'});
+        return;
+      }
       const aberto = document.querySelector('section.modulo.modulo-aberto');
       const modulo = modulos[aberto?.id];
       if (!modulo) {
@@ -188,6 +192,7 @@
     }
     atualizar(true);
     document.addEventListener('af:modulo-ativo', () => atualizar(false), {signal});
+    window.addEventListener('hashchange', () => atualizar(true), {signal});
     document.addEventListener('click', e => {
       if (e.target.closest('.acordeao-titulo')) atualizar(false);
     }, {signal});

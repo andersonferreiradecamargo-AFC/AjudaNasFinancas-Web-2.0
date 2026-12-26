@@ -6,6 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Ajuda nas Finanças 2.1</title>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="css/sobre.css" rel="stylesheet"/>
 <link href="css/modulos/juros-simples-faca.css" rel="stylesheet"/>
 <link href="css/modulos/juros-compostos.css" rel="stylesheet"/>
 <link rel="stylesheet" href="css/modulos/educacao-financeira.css"/>
@@ -51,11 +52,11 @@
 </div>
 </div>
 <nav aria-label="Navegação principal" class="menu-principal">
-<a class="menu-item ativo" href="#porcentagem">⌂ <span>Início</span></a>
-<a class="menu-item" href="#porcentagem">📖 <span>Módulos</span></a>
+<a class="menu-item" href="../index.html">⌂ <span>Início</span></a>
+<a class="menu-item ativo" href="#porcentagem" data-menu-modulos aria-current="location">📖 <span>Módulos</span></a>
 <a class="menu-item" href="#porcentagem">▥ <span>Simulados</span></a>
 <a class="menu-item" href="#porcentagem">💡 <span>Dicas</span></a>
-<a class="menu-item" href="#porcentagem">⚙ <span>Sobre</span></a>
+<a class="menu-item" href="#sobre" data-menu-sobre>⚙ <span>Sobre</span></a>
 </nav>
 <div class="cabecalho-frase">
                 “Pequenas decisões de hoje,<br/>
@@ -73,6 +74,18 @@
 <section class="introducao introducao-compacta">
 <span class="versao-selo">Versão 2.1</span>
 </section>
+<section id="sobre" class="sobre-conteudo" aria-labelledby="sobre-titulo" tabindex="-1">
+<h2 id="sobre-titulo">Sobre o Ajuda nas Finanças</h2>
+<section class="sobre-introducao" aria-label="Apresentação do projeto e do autor">
+<aside class="sobre-autor"><img class="sobre-avatar" src="imagens/anderson-ferreira-de-camargo.webp" alt="Avatar ilustrado de Anderson Ferreira de Camargo" width="512" height="512"><strong>Anderson Ferreira de Camargo</strong><span>Professor de Matemática</span><span>Mestre em Ensino de Ciências e Matemática</span><span class="sobre-autoria">Autor do Ajuda nas Finanças</span></aside>
+<div class="sobre-texto"><p>O Ajuda nas Finanças é um ambiente educacional desenvolvido a partir de um produto educacional de mestrado de Anderson Ferreira de Camargo, que busca aproximar a matemática financeira e a educação financeira das situações do cotidiano.</p><p>A partir do desenvolvimento da calculadora Ajuda nas Finanças, surgiu a proposta de ampliar suas possibilidades pedagógicas, incorporando conteúdos teóricos organizados em módulos de aprendizagem, associados a atividades práticas, interativas e contextualizadas.</p></div>
+</section>
+<section aria-labelledby="momentos"><h3 id="momentos">A proposta de aprendizagem está estruturada em quatro momentos pedagógicos</h3>
+<div class="sobre-etapas"><article class="sobre-etapa sobre-aprenda"><div class="sobre-etapa-titulo"><strong>APRENDA</strong></div><p>Apresentação dos conceitos teóricos e dos fundamentos matemáticos relacionados ao conteúdo estudado.</p></article><article class="sobre-etapa sobre-faca"><div class="sobre-etapa-titulo"><strong>FAÇA</strong></div><p>Demonstração de como realizar os cálculos, relacionando os conceitos matemáticos à utilização da calculadora.</p></article><article class="sobre-etapa sobre-interprete"><div class="sobre-etapa-titulo"><strong>INTERPRETE</strong></div><p>Atividades interativas que estimulam a compreensão e a análise dos resultados obtidos, oferecendo feedback de acordo com as respostas apresentadas.</p></article><article class="sobre-etapa sobre-decida"><div class="sobre-etapa-titulo"><strong>DECIDA</strong></div><p>Situações contextualizadas que incentivam a reflexão, a avaliação de alternativas e a tomada de decisões financeiras conscientes.</p></article></div></section>
+<section class="sobre-jogo" aria-labelledby="jogo"><h3 id="jogo">Educação financeira na prática — o jogo DECIDA</h3><p>Como forma de ampliar a abordagem da educação financeira, o ambiente também disponibiliza um jogo educacional no qual o estudante assume a responsabilidade pela administração de um orçamento financeiro ao longo de seis meses simulados. Durante essa experiência, são apresentadas situações envolvendo receitas, despesas, compras, parcelamentos, imprevistos, objetivos financeiros e formação de reservas. A partir das escolhas realizadas e dos feedbacks apresentados, o estudante é incentivado a refletir sobre as consequências de suas decisões, desenvolvendo habilidades relacionadas ao planejamento, à tomada de decisões, à adaptação e à organização financeira.</p></section>
+<p>Mais do que realizar cálculos, o ambiente busca promover a compreensão dos conceitos matemáticos, a interpretação da linguagem financeira, o pensamento crítico e o desenvolvimento da autonomia na tomada de decisões.</p>
+<section class="sobre-fundamentos" aria-labelledby="curriculo"><h3 id="curriculo">Fundamentação pedagógica</h3><p>A proposta pedagógica dialoga com a Base Nacional Comum Curricular (BNCC), o Referencial Curricular Gaúcho (RCG) e o Documento Orientador do Território Municipal de Passo Fundo (DOTM), considerando a educação financeira como Tema Contemporâneo Transversal e respeitando a progressão das aprendizagens nas diferentes etapas de ensino.</p><ul class="sobre-referencias"><li><a target="_blank" rel="noopener" href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">BNCC</a></li><li><a target="_blank" rel="noopener" href="https://educacao.rs.gov.br/upload/arquivos/202102/17175700-rcg-ef-completo.pdf">RCG</a></li><li><a target="_blank" rel="noopener" href="https://www.pmpf.rs.gov.br/educacao/wp-content/uploads/sites/43/2021/12/sme_doc_orientador_2019_final.pdf">DOTM de Passo Fundo</a></li></ul>
+<p class="sobre-fecho">Dessa forma, o Ajuda nas Finanças constitui um recurso de apoio ao ensino e à aprendizagem, destinado a estudantes e professores, integrando conhecimentos matemáticos, tecnologias digitais e situações presentes na vida cotidiana.</p></section></section>
 <section class="modulo" id="porcentagem">
 <h2>Módulo 1 — Porcentagem</h2>
 <p class="modulo-subtitulo">
@@ -1430,5 +1443,6 @@
 <script src="js/modulos/juros-simples/juros-simples-decida.js"></script>
 <script src="js/modulos/juros-simples/juros-simples-progresso.js"></script>
 <script src="js/modulos/juros-compostos/juros-compostos.js"></script>
+<script src="js/sobre.js"></script>
 </body>
 </html>
