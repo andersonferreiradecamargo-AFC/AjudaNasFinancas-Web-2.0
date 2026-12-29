@@ -452,3 +452,18 @@ input {
 .voltar-inicio.voltar-simulado:hover {background:#0c578c}
 .calc-apoio-simulado {margin:0 0 16px;padding:12px 14px;border-left:4px solid #1269a9;border-radius:8px;background:#eaf4ff;color:#163957;line-height:1.5;font-size:.95rem}
 .calc-apoio-simulado[hidden] {display:none!important}
+
+
+/* Alinhamento dos textos didáticos, sem alterar a lógica da calculadora. */
+#areaInformacoes p,
+#areaInformacoes ol > li,
+#areaInformacoes dd:not(.exemplos-calculo dd),
+.calc-apoio-simulado,
+.questao > p:not(.resultadoQuestao) {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}

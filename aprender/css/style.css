@@ -2275,9 +2275,52 @@ section.modulo.modulo-aberto > .modulo-corpo:not([hidden]) {
 .resultado > p,
 .linha-tempo-explicacao {
     text-align: justify;
+    text-align-last: left;
     text-justify: inter-word;
     line-height: 1.65;
+    -webkit-hyphens: auto;
     hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+/* Textos corridos das áreas novas e demais explicações didáticas.
+   O espaçamento da última linha fica natural; títulos, controles,
+   fórmulas, tabelas numéricas e alternativas mantêm seus alinhamentos. */
+.acordeao-conteudo > p,
+.ef-reflexao > p,
+.ef-simulacao > p,
+.ef-orcamento > p,
+.ef-atividades-decida > p,
+.ef-interprete > p,
+.ef-cuidado,
+.ef-nota,
+.ef-i-nota,
+.ef-i-conclusao,
+.ef-bonus-secao > p:not(.ef-bonus-ajuda),
+.ee-intro,
+.ee-atividades-intro,
+.ee-material > p,
+.ee-recursos > p,
+.ee-fontes > p,
+.sobre-conteudo p,
+.dlf-intro,
+.dlf-ajuda,
+.dlf-definicao,
+.dlf-exemplo > p,
+.dlf-caso-texto,
+.dlf-consulta > p,
+.dlf-fontes > p,
+.sim-explicacao > p,
+.sim-nota,
+#sim-enunciado,
+#sim-feedback > p,
+.sim-revisao-item > p:not(.sim-certo-texto):not(.sim-erro-texto) {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
 }
 
 /* Textos funcionais e respostas não devem ser esticados pelo justificado. */
@@ -2294,8 +2337,8 @@ section.modulo.modulo-aberto > .modulo-corpo:not([hidden]) {
     text-align: left;
 }
 
-/* Em telas estreitas o alinhamento à esquerda evita espaços exagerados
-   entre palavras, comuns em parágrafos justificados no celular. */
+/* Em telas estreitas, preserva o justificado com hifenização automática
+   em português e entrelinha apropriada. A última linha não é esticada. */
 @media (max-width: 600px) {
     .subtopico-conteudo > p,
     .exemplo > p,
@@ -2305,8 +2348,16 @@ section.modulo.modulo-aberto > .modulo-corpo:not([hidden]) {
     .feedback-decisao > p,
     .resultado > p,
     .linha-tempo-explicacao {
-        text-align: left;
         line-height: 1.6;
+    }
+    /* A célula de enfoque vira um texto corrido em largura total no celular. */
+    .ee-tabela td[data-label="Enfoque pedagógico"] {
+        text-align: justify;
+        text-align-last: left;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        overflow-wrap: break-word;
     }
 }
 

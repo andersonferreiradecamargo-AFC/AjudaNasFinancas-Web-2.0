@@ -170,8 +170,8 @@
 
   function aprendizagem(signal) {
     function atualizar(inicial) {
-      if (location.hash === '#sobre' || location.hash === '#dlf' || location.hash === '#simulados') {
-        const secao = {'#sobre': 'Sobre', '#dlf': 'DLF', '#simulados': 'Simulados'}[location.hash];
+      if (location.hash === '#sobre' || location.hash === '#dlf' || location.hash === '#simulados' || location.hash === '#etapas-ensino') {
+        const secao = {'#sobre': 'Sobre', '#dlf': 'DLF', '#simulados': 'Simulados', '#etapas-ensino': 'Etapas de Ensino'}[location.hash];
         mudar({area_site: titulo + ' / ' + secao});
         return;
       }

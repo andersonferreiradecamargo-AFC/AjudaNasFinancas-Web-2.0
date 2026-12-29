@@ -26,7 +26,7 @@ main.sobre-aberto {padding: 28px 30px 29px; max-width:1160px}
 .sobre-conteudo h3 {font-size:1.18rem;line-height:1.35;color:#102b52;margin:0 0 11px}
 .sobre-conteudo p {font-size:1rem;line-height:1.65;color:#374151}
 .sobre-introducao {display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start;margin-bottom:24px}
-.sobre-autor {padding:16px 13px 17px;text-align:center;background:#fff7ed;border:1px solid #f2c48d;border-radius:17px;display:flex;flex-direction:column;align-items:center}
+.sobre-autor {padding:16px 13px 17px;text-align:center;background:#ffe4c7;border:1px solid #e7ae73;border-radius:17px;display:flex;flex-direction:column;align-items:center}
 .sobre-avatar {display:block;width:132px;height:132px;object-fit:cover;border-radius:50%;background:#ffe7c6;border:3px solid white;box-shadow:0 0 0 2px #eaa143;margin:3px auto 12px}
 .sobre-autor strong {font-size:1.06rem;color:#102b52;line-height:1.28}
 .sobre-autor span {display:block;font-size:.86rem;color:#506274;line-height:1.4;margin-top:4px}
@@ -37,16 +37,16 @@ main.sobre-aberto {padding: 28px 30px 29px; max-width:1160px}
 .sobre-etapa-titulo {display:flex;gap:8px;align-items:center;margin-bottom:4px;color:var(--accent);font-size:1rem;font-weight:800}
 .sobre-etapa-titulo span{font-size:1.16rem}
 .sobre-etapa p{font-size:.94rem;line-height:1.52}
-.sobre-aprenda {--bg:#fff1e8;--accent:#c34b00;--border:#f5c59d}
-.sobre-faca {--bg:#e8f4ff;--accent:#1269a9;--border:#b9daf4}
-.sobre-interprete {--bg:#eaf8ef;--accent:#168249;--border:#b7e0c5}
-.sobre-decida {--bg:#f3eaff;--accent:#7b28c7;--border:#d9bff2}
-.sobre-jogo {background:#f7f1fe;border:1px solid #d9c3f5;border-left:5px solid #7b28c7;border-radius:15px;padding:19px 20px;margin:21px 0}
+.sobre-aprenda {--bg:#ffe4c7;--accent:#9e3e00;--border:#f3bd80}
+.sobre-faca {--bg:#c9e3ff;--accent:#125788;--border:#7fb8e8}
+.sobre-interprete {--bg:#c5efcf;--accent:#17643e;--border:#62c17a}
+.sobre-decida {--bg:#ead9fb;--accent:#6b21ae;--border:#c5a0e8}
+.sobre-jogo {background:#ead9fb;border:1px solid #c5a0e8;border-left:5px solid #7b28c7;border-radius:15px;padding:19px 20px;margin:21px 0}
 .sobre-jogo h3{color:#6b21ae}
 .sobre-fundamentos {margin-top:22px;padding-top:19px;border-top:1px solid #dce5ec}
 .sobre-fundamentos p+p{margin-top:12px}
 .sobre-referencias{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;list-style:none}
-.sobre-referencias a{display:inline-flex;border:1px solid #c3d9ea;border-radius:9px;background:#f2f8fd;padding:7px 12px;text-decoration:none;color:#145c91;font-size:.86rem;font-weight:700}
+.sobre-referencias a{display:inline-flex;border:1px solid #9ac4e7;border-radius:9px;background:#d8eaff;padding:7px 12px;text-decoration:none;color:#145c91;font-size:.86rem;font-weight:700}
 .sobre-referencias a:hover{text-decoration:underline}
 .sobre-conteudo .sobre-fecho{margin-top:13px}
 @media(max-width:800px){main.sobre-aberto{padding:19px 20px}.sobre-introducao{grid-template-columns:180px 1fr;gap:18px}}
