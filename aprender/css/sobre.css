@@ -45,6 +45,7 @@ main.sobre-aberto {padding: 28px 30px 29px; max-width:1160px}
 .sobre-jogo h3{color:#6b21ae}
 .sobre-fundamentos {margin-top:22px;padding-top:19px;border-top:1px solid #dce5ec}
 .sobre-fundamentos p+p{margin-top:12px}
+.sobre-origem{margin-bottom:24px}
 .sobre-referencias{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;list-style:none}
 .sobre-referencias a{display:inline-flex;border:1px solid #9ac4e7;border-radius:9px;background:#d8eaff;padding:7px 12px;text-decoration:none;color:#145c91;font-size:.86rem;font-weight:700}
 .sobre-referencias a:hover{text-decoration:underline}
